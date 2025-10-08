@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChessMunk</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(160deg, #0a0a0a, #1a1a1a 60%, #2e2e2e);
+      color: #f5f5f5;
+      margin: 0;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1b1b1b, #3e2723, #5d4037);
+      color: #d4af37;
+      text-align: center;
+      padding: 6rem 1rem 5rem 1rem;
+    }
+    header h1 {
+      font-size: 3.8rem;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+    }
+    header p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: auto;
+      opacity: 0.95;
+    }
+
+    nav {
+      margin-top: 3rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    nav button {
+      background: transparent;
+      border: 2px solid #d4af37;
+      color: #d4af37;
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+    nav button:hover {
+      background: #d4af37;
+      color: #000;
+      box-shadow: 0 0 18px rgba(212,175,55,0.5);
+    }
+
+    section {
+      display: none;
+      max-width: 950px;
+      margin: 4rem auto;
+      padding: 3rem 2.5rem;
+      background: rgba(30,30,30,0.9);
+      border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      text-align: center;
+    }
+    section.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: #d4af37;
+      margin-bottom: 1rem;
+    }
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: #d4af37;
+      margin: 0.8rem auto 2rem;
+      border-radius: 2px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.8;
+    }
+
+    ul { 
+      list-style: none; 
+      padding: 0; 
+      margin: 2rem auto; 
+      max-width: 600px;
+      text-align: left;
+    }
+    ul li {
+      margin-bottom: 1rem;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+    ul li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: #d4af37;
+    }
+
+    .highlight {
+      font-weight: 600;
+      color: #d4af37;
+      margin-top: 1.5rem;
+      display: block;
+    }
+
+    .button-link {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 1rem 2.5rem;
+      background: linear-gradient(90deg, #d4af37, #b8902f);
+      color: #000;
+      text-transform: uppercase;
+      font-weight: 700;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .button-link:hover {
+      box-shadow: 0 0 20px rgba(212,175,55,0.6);
+      transform: translateY(-2px);
+    }
+
+    .mentor-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+    .mentor-card p {
+      margin: 0.4rem 0;
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: #0a0a0a;
+      color: #d4af37;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      margin-top: 4rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+
+<img src="https://i.postimg.cc/KYcHMzPM/IMG-4538.jpg" alt="ChessMunk Logo" style="width: 120px; margin-bottom: 1rem;">
+
+    <h1>ChessMunk</h1>
+    <p>Inspiring passion for chess and empowering minds through free global education.</p>
+    <nav>
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('objective')">Objective</button>
+      <button onclick="showPage('benefits')">Benefits</button>
+      <button onclick="showPage('goal')">Goal</button>
+      <button onclick="showPage('mentor')">Mentor</button>
+      <button onclick="showPage('schedule')">Schedule</button>
+      <button onclick="showPage('how')">How It Works</button>
+      <button onclick="showPage('courses')">Get Started</button>
+    </nav>
+  </header>
+
+  <!-- Home -->
+  <section id="home" class="active">
+    <h2>Welcome to ChessMunk</h2>
+    <div class="divider"></div>
+    <p>We are a non-profit initiative dedicated to spreading the love of chess worldwide. Explore our vision, meet our mentor, and learn how you can join.</p>
+  </section>
+
+  <!-- Objective -->
+  <section id="objective">
+    <h2>Our Objective</h2>
+    <div class="divider"></div>
+    <p>
+      At <strong>ChessMunk</strong>, our mission is to nurture a passion for chess across communities.
+      Chess sharpens minds, builds patience, and inspires creativity.
+      Our free courses are designed for absolute beginners and growing players alike.
+    </p>
+  </section>
+
+  <!-- Benefits -->
+  <section id="benefits">
+    <h2>Benefits of Chess</h2>
+    <div class="divider"></div>
+    <ul>
+      <li>Improves memory and concentration</li>
+      <li>Strengthens problem-solving and critical thinking</li>
+      <li>Encourages discipline, patience, and focus</li>
+      <li>Boosts creativity and strategic planning</li>
+      <li>Builds resilience and confidence through challenges</li>
+    </ul>
+    <span class="highlight">✨ More than 100 people have taken the course.</span>
+  </section>
+
+  <!-- Goal -->
+  <section id="goal">
+    <h2>Our Goal</h2>
+    <div class="divider"></div>
+    <p>We are on a mission to reach <span class="highlight">10,000 learners worldwide</span>, spreading the passion and benefits of chess to communities across borders.</p>
+  </section>
+
+  <!-- Mentor -->
+  <section id="mentor">
+    <h2>Meet Our Mentor</h2>
+    <div class="divider"></div>
+    <div class="mentor-card">
+      <h3>Harraz Zihnee Bin Khashaf</h3>
+      <p><strong>Rapid Rating:</strong> 2000 Lichess</p>
+      <p><strong>Blitz Rating:</strong> 1900 Lichess</p>
+      <p>🏆 Winner of multiple open chess tournaments</p>
+      <p>🌍 Best chess player and representative of his district</p>
+    </div>
+  </section>
+
+  <!-- Schedule -->
+  <section id="schedule">
+    <h2>Weekly Schedule</h2>
+    <div class="divider"></div>
+    <p>Courses are held <span class="highlight">Friday to Sunday</span> between <span class="highlight">3:30 PM and 5:00 PM</span>.</p>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how">
+    <h2>How It Works</h2>
+    <div class="divider"></div>
+    <ul>
+      <li>First, send us a DM on Instagram to get started.</li>
+      <li>You’ll be placed in a small group of <span class="highlight">2 to 5 people</span>.</li>
+      <li>Each live course runs for <span class="highlight">10 to 15 minutes</span>.</li>
+      <li>After the course, our mentor provides <span class="highlight">extra exercises</span> to help you continue learning.</li>
+    </ul>
+  </section>
+
+  <!-- Courses -->
+  <section id="courses">
+    <h2>Get Started</h2>
+    <div class="divider"></div>
+    <p>Interested in learning chess with us? Send us a message on Instagram, we’d love to hear from you!</p>
+    <a class="button-link" href="https://www.instagram.com/chessmunkofficial/" target="_blank">DM us on Instagram</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 ChessMunk | Non-Profit Chess Initiative</p>
+  </footer>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('section').forEach(sec => {
+        sec.classList.remove('active');
+        sec.style.display = 'none';
+      });
+      const target = document.getElementById(pageId);
+      target.style.display = 'block';
+      setTimeout(() => target.classList.add('active'), 10);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
+
+
